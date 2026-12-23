@@ -11,20 +11,19 @@ export const allExperience: Experience[] = [
     role: "Associate Software Engineer",
     company: "Ascensus",
     location: "Dresher, PA",
-    period: "Jul 2026 — Present",
+    period: "Jul 2026 to Present",
     bullets: [
-      "Full-stack engineer on the Application Development team.",
-      "Shipping production software while completing a B.S. in Computer Science at Penn State Abington (Dec 2026)."
+      "Supply-chain security across 20 production manifests: Snyk findings from 41 down to 23, zero critical. Unglamorous work, real risk removed.",
+      "Built an AI agent workflow that turns vulnerability reports into tested draft PRs a human approves. The agent does the typing, a person keeps the authority."
     ]
   },
   {
-    role: "Software Engineer Intern",
+    role: "Software Engineer",
     company: "DOGSRUN",
-    period: "Feb 2026 — Jun 2026",
+    period: "Feb 2026 to Present",
     bullets: [
-      "Rebuilt the shelter portal from scratch on Next.js 16 and Supabase — migrated 150+ PG County dogs with enriched profiles and zero downtime.",
-      "Shipped a digest-based alert system across intake, rescue matching, and adoptions wired into Supabase realtime.",
-      "Hardened the API with a full Playwright test suite — 45/45 passing across auth, org approval flows, and alert delivery."
+      "1,468 dogs, 26 shelter sources, 16 states, 2 adapters. Never-delete sync with a mass-hide guard, alert matching, admin portal for a non-technical rescue team.",
+      "Dec 2026 hardening pass merged after I audited my own platform and found the alert pipeline had been silently broken since May. Finding your own bugs before users do is the whole job."
     ]
   }
 ];

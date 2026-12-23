@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
 const BOOT_LINES = [
-  'portfolio v2.1.0 — secure shell session established',
+  'portfolio, secure shell session established',
   '> loading profile: abel_prasad ............ OK',
   '> mounting /dev/projects ................. OK',
   '> whoami',
@@ -45,17 +45,17 @@ const Hero = () => {
         <div style={{ opacity: done ? 1 : 0.25, transition: 'opacity 0.4s' }}>
           <p className="font-mono text-brand-darkGreen text-xs md:text-sm tracking-[0.1em] mb-6 flex items-center gap-3">
             <span className="status-dot inline-block w-2 h-2 rounded-full bg-brand-green text-brand-green"></span>
-            ABEL PRASAD // SOFTWARE ENGINEER — AI SYSTEMS
+            ABEL PRASAD // AI ENGINEER
           </p>
           <h1 className="font-mono text-5xl md:text-8xl font-bold tracking-tighter leading-[1.02] mb-8">
-            I build systems<br />
-            that <span className="text-brand-green">ship.</span>
+            I build AI tools<br />
+            that work at <span className="text-brand-green">3 AM.</span>
             <span className="blink text-brand-green">█</span>
           </h1>
           <p className="text-brand-muted text-lg md:text-xl max-w-2xl leading-relaxed mb-12">
-            Associate Software Engineer at <span className="text-brand-darkGreen font-semibold">Ascensus</span>.
-            I build AI systems that ship — autonomous agents, LLM-powered platforms,
-            flight intelligence — designed, deployed, and self-hosted.
+            Associate Software Engineer at <span className="text-brand-darkGreen font-semibold">Ascensus</span> by day.
+            The rest of the time: a rescue platform with 1,468 dogs live, an MCP server that
+            diagnosed a real failure in 17 seconds, and agents on hardware I host myself.
           </p>
 
           <div className="flex gap-4 flex-wrap mb-16">
@@ -77,8 +77,8 @@ const Hero = () => {
             {[
               ["BASE", "PHILADELPHIA, PA"],
               ["ROLE", "ASSOC. SWE @ ASCENSUS"],
-              ["EDUCATION", "PENN STATE CS — DEC 2026"],
-              ["FOCUS", "SHIPPED SYSTEMS"],
+              ["EDUCATION", "PENN STATE CS, DEC 2026"],
+              ["FOCUS", "MCP + AGENTS"],
             ].map(([k, v]) => (
               <div key={k} className="bg-white px-5 py-4">
                 <p className="font-mono text-[10px] tracking-[0.3em] text-gray-600 mb-1">{k}</p>

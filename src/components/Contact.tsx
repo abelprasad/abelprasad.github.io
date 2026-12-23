@@ -39,12 +39,12 @@ const Contact = () => {
           <p className="font-mono text-brand-darkGreen text-xs tracking-[0.1em] mb-5"><span className="text-gray-600">06</span><span className="text-gray-600"> // </span>OPEN CHANNEL</p>
           <h2 className="text-4xl md:text-5xl font-bold mb-8 tracking-tight">Let’s <span className="text-brand-green">talk</span></h2>
           <p className="text-brand-muted text-lg max-w-2xl">
-            Associate SWE at Ascensus building AI systems. If you’re building real systems for real users — let’s talk.
+            Building MCP tooling and production AI systems. If your agent needs to survive real users, let us talk.
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12">
-          <TerminalPanel title="compose — new transmission" bodyClassName="p-6 md:p-8">
+          <TerminalPanel title="compose, new transmission" bodyClassName="p-6 md:p-8">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-brand-ink mb-2">Name</label>

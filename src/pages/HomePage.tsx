@@ -12,7 +12,7 @@ import { allProjects } from '../data/projects';
 import { allPosts } from '../data/posts';
 
 const stackGroups: [string, string[]][] = [
-  ["AI / LLM", ["AI Agents", "LLM API Integration", "Ollama", "Groq", "OpenAI", "RAG", "Vector Databases", "Multi-Agent Pipelines", "Prompt Engineering"]],
+  ["AI / LLM", ["MCP", "LLM Orchestration", "Agentic Pipelines", "Evals", "Ollama", "Groq", "OpenAI", "Prompt Engineering"]],
   ["LANGUAGES", ["Java", "Python", "TypeScript", "SQL"]],
   ["BACKEND", ["Spring Boot", "FastAPI", "Node.js", "REST", "Microservices", "System Design"]],
   ["FRONTEND", ["React", "Next.js", "Angular", "Tailwind"]],
@@ -60,16 +60,16 @@ const About = () => (
         </div>
         <div className="space-y-6">
           <p className="text-xl md:text-2xl font-bold leading-snug tracking-tight">
-            Associate Software Engineer at Ascensus. CS at Penn State Abington, graduating December 2026.
+            I finished my B.S. in Computer Science at Penn State Abington in Dec 2026.
           </p>
           <p className="text-brand-muted leading-relaxed">
-            I build production systems — flight intelligence, nonprofit platforms,
-            autonomous agents — and self-host everything on my own hardware. No demos that
-            only run on localhost. If it is not deployed, it does not count.
+            I like systems with real users and real consequences, the kind where a bad sync
+            means a dog does not get seen. So I build guardrails first, measure whether the
+            agent actually did the job, and keep the human in charge of anything that writes.
           </p>
           <p className="text-brand-muted leading-relaxed">
-            Generalist by design: Java, Python, TypeScript — whatever the system needs.
-            I care about software that works in production, for real users.
+            Associate Software Engineer at Ascensus by day. Java, Python, TypeScript, whatever
+            the system needs. Most of it runs on hardware I host myself.
           </p>
           <div className="flex gap-4 flex-wrap pt-2">
             <a href="https://github.com/abelprasad" target="_blank" rel="noopener noreferrer"
