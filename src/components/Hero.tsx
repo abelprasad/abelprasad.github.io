@@ -51,8 +51,8 @@ const Hero = () => {
             <span className="blink text-brand-green">█</span>
           </h1>
           <p className="text-brand-muted text-lg md:text-xl max-w-2xl leading-relaxed mb-12">
-            Software engineer @ <span className="text-brand-darkGreen font-semibold">Ascensus</span> by day,
-            agents, evals, and a rescue platform by night.
+            Software engineer @ <span className="text-brand-darkGreen font-semibold">Ascensus</span> by day.
+            Agents, evals, and a rescue platform by night.
           </p>
 
           <div className="flex gap-4 flex-wrap mb-16">
