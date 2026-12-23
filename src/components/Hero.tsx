@@ -62,11 +62,8 @@ const Hero = () => {
             <a href="#contact" className="px-8 py-4 bg-transparent border border-brand-green/40 hover:border-brand-green text-brand-darkGreen font-mono text-sm tracking-[0.15em] font-bold transition-all">
               ./contact
             </a>
-          </div>
-
-          <div className="mb-16">
-            <a href="/resume.pdf" download className="font-mono text-xs tracking-[0.15em] text-brand-muted hover:text-brand-darkGreen transition-colors">
-              ./download_resume
+            <a href="/resume.pdf" download className="px-8 py-4 bg-transparent border border-brand-green/40 hover:border-brand-green text-brand-darkGreen font-mono text-sm tracking-[0.15em] font-bold transition-all">
+              ./download_resume <span aria-hidden="true">↓</span>
             </a>
           </div>
 
