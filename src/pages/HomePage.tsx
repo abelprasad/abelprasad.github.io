@@ -21,8 +21,8 @@ const stackGroups: [string, string[]][] = [
 ];
 
 const Stack = () => (
-  <section id="stack" className="py-24 md:py-32 px-6 border-t border-brand-line scroll-mt-20">
-    <div className="max-w-7xl mx-auto">
+  <section id="stack" className="py-24 md:py-32 border-t border-brand-line scroll-mt-20">
+    <div className="page-shell">
       <SectionHeader index="03" label="ARSENAL" title="Stack"
         description="The AI stack and production tooling behind the systems above. Everything below has shipped in a real system." />
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-brand-line border border-brand-line">
@@ -42,8 +42,8 @@ const Stack = () => (
 );
 
 const About = () => (
-  <section id="about" className="py-24 md:py-32 px-6 border-t border-brand-line">
-    <div className="max-w-7xl mx-auto">
+  <section id="about" className="py-24 md:py-32 border-t border-brand-line">
+    <div className="page-shell">
       <SectionHeader index="04" label="OPERATOR" title="About" />
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
         <div className="relative overflow-hidden border border-brand-line group max-w-md">
@@ -97,8 +97,8 @@ const HomePage = () => {
       <Hero />
       <ExperienceSection />
 
-      <section id="projects" className="py-24 md:py-32 px-6 border-t border-brand-line bg-blueprint scroll-mt-20">
-        <div className="max-w-7xl mx-auto">
+      <section id="projects" className="py-24 md:py-32 border-t border-brand-line bg-blueprint scroll-mt-20">
+        <div className="page-shell">
           <div className="flex flex-col md:flex-row justify-between md:items-end mb-14 gap-6">
             <div>
               <p className="font-mono text-xs md:text-sm mb-5">
@@ -123,8 +123,8 @@ const HomePage = () => {
       <Stack />
       <About />
 
-      <section className="py-24 md:py-32 px-6 border-t border-brand-line bg-dots-soft">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-24 md:py-32 border-t border-brand-line bg-dots-soft">
+        <div className="page-shell">
           <div className="flex flex-col md:flex-row justify-between md:items-end mb-14 gap-6">
             <div>
               <p className="font-mono text-xs md:text-sm mb-5">
@@ -146,8 +146,8 @@ const HomePage = () => {
       </section>
 
       <Contact />
-      <footer className="py-10 px-6 border-t border-brand-line">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <footer className="py-10 border-t border-brand-line">
+        <div className="page-shell flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="font-mono text-[11px] tracking-[0.3em] text-gray-600">ABEL PRASAD // {new Date().getFullYear()}</p>
           <p className="font-mono text-[11px] tracking-[0.2em] text-gray-600 flex items-center gap-2">
             <span className="status-dot inline-block w-1.5 h-1.5 rounded-full bg-brand-green text-brand-green"></span>
