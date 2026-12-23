@@ -105,12 +105,6 @@ h2{font-size:clamp(34px,4.5vw,48px);font-weight:700;letter-spacing:-.02em;margin
 .field{background:#fff;padding:14px 16px}
 .field .k{font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--gray);display:block;margin-bottom:5px}
 .field .v{font-size:13.5px;line-height:1.55;color:var(--ink)}
-.timeline{border-left:1px solid var(--line);margin:8px 0 0 8px;padding:0 0 0 32px;list-style:none}
-.timeline li{position:relative;padding:0 0 28px;color:var(--muted);font-size:14.5px;line-height:1.7;max-width:820px}
-.timeline li::before{content:"";position:absolute;left:-38px;top:7px;width:11px;height:11px;border-radius:50%;
-  background:var(--c,var(--dark));border:2px solid var(--bg)}
-.timeline b{color:var(--ink)}
-.timeline .when{font-size:11px;color:var(--c,var(--dark));text-transform:uppercase;letter-spacing:.2em;display:block;margin-bottom:3px}
 .tblwrap{overflow-x:auto;border:1px solid var(--line);background:#fff}
 table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
 th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);line-height:1.6}
@@ -158,12 +152,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h1>Agents write code.<br>Gates decide <span class="hl">trust.</span><span class="blink">█</span></h1>
     <p class="lede">Agents write a lot of my code now. That part is easy. The hard part is knowing when to trust it. So I built gates: a written plan before code, a reviewer who did not write the diff, evals that grade the agent, and a production check after merge.</p>
     <div class="cta">
-      <a class="btn primary" href="#case">./one_change_end_to_end</a>
+      <a class="btn primary" href="#machine">./the_state_machine</a>
       <a class="btn ghost" href="#scorecard">./scorecard</a>
     </div>
     <div class="proof">
-      <a href="#case"><span class="k">Dogs live</span><span class="n" style="color:var(--ship)">1,468</span><span class="d">on DOGSRUN, 26 shelter sources, 16 states</span></a>
-      <a href="#case"><span class="k">Diagnosis</span><span class="n" style="color:var(--watch)">17 sec</span><span class="d">to name the suspect in a real sync failure</span></a>
+      <a href="#scorecard"><span class="k">Dogs live</span><span class="n" style="color:var(--ship)">1,468</span><span class="d">on DOGSRUN, 26 shelter sources, 16 states</span></a>
+      <a href="#scorecard"><span class="k">Diagnosis</span><span class="n" style="color:var(--watch)">17 sec</span><span class="d">to name the suspect in a real sync failure</span></a>
       <a href="#scorecard"><span class="k">Fixture evals</span><span class="n" style="color:var(--evals)">17 / 17</span><span class="d">cases passing, labeled as fixture results</span></a>
       <a href="#scorecard"><span class="k">Tool tokens</span><span class="n" style="color:var(--plan)">5.5k</span><span class="d">for 10 Debrief tools, hard cap is 15</span></a>
     </div>
@@ -188,23 +182,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <noscript><p class="sub" style="margin-top:16px">Stages in order: 1 Plan, 2 Build, 3 Review, 4 Evals, 5 Ship, 6 Watch, 7 Learn. Hover or tap a state for its gate.</p></noscript>
 </section>
 
-<section id="case">
-  <p class="prompt"><span class="br">[</span><span class="idx">02</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat case-study.log</span></p>
-  <h2>One change, end to end</h2>
-  <p class="sub">The DOGSRUN audit hardening, Dec 22 to 23, 2026. Six pull requests, two database migrations, one stop in the middle.</p>
-  <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
-  <ol class="timeline">
-    <li style="--c:var(--plan)"><span class="when">Plan, Dec 22</span><b>Audit first.</b> I audited my own platform and found browser-write holes plus an alert pipeline that had been silently broken since May. Findings became six scoped PRs, each with a written merge order.</li>
-    <li style="--c:var(--build)"><span class="when">Build</span><b>Six PRs, CI green on each.</b> Browser-write policies, alert statuses, seed guard, sync lock, digests, README truth pass. Local merge test passed before anything touched production.</li>
-    <li style="--c:var(--review)"><span class="when">Review gate</span><b>The merge stopped.</b> Hosted Supabase access was missing, so nothing merged half ready. A stop is a gate working, not a delay to route around.</li>
-    <li style="--c:var(--ship)"><span class="when">Ship, Dec 23</span><b>Migrations first, then code.</b> Token created, preflight queries ran clean, migration 20261222100000 applied before PR 48, migration 20261222110000 before PR 49. All six merged in order, production checked after.</li>
-    <li style="--c:var(--watch)"><span class="when">Watch</span><b>Debrief verified the result.</b> Production deployment ready, Supabase advisors and error logs readable through the same tools that caught the earlier sync failure in 17 seconds.</li>
-    <li style="--c:var(--learn)"><span class="when">Learn</span><b>Open item stays open.</b> The alert fix does not recover alerts missed since May. Whether to send a catch-up digest to rescues is still my call to make, with the rescue team.</li>
-  </ol>
-</section>
 
 <section id="scorecard">
-  <p class="prompt"><span class="br">[</span><span class="idx">03</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat scorecard.log</span></p>
+  <p class="prompt"><span class="br">[</span><span class="idx">02</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat scorecard.log</span></p>
   <h2>Scorecard</h2>
   <p class="sub">Dated numbers. Fixture and live results stay separate.</p>
   <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
