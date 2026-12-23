@@ -47,7 +47,7 @@ const Hero = () => {
           <PageKicker />
           <h1 className="font-mono text-5xl md:text-8xl font-bold tracking-tighter leading-[1.02] mb-8">
             I build AI tools<br />
-            that work at <span className="text-brand-green">3 AM.</span>
+            that hold up in <span className="text-brand-green">production.</span>
             <span className="blink text-brand-green">█</span>
           </h1>
           <p className="text-brand-muted text-lg md:text-xl max-w-2xl leading-relaxed mb-12">

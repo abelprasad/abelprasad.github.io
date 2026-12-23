@@ -5,7 +5,7 @@ tags: ["AI", "Workflow", "Agents"]
 excerpt: "Plan, build, review, evals, ship, watch, learn. The loop I run with AI agents, the gates at each step, and the proof it survives production."
 ---
 
-I build AI tools that have to work at 3 AM. Most of the code I ship now is written with agents, and the interesting part is not the writing. It is the loop around the writing, because an agent that produces code fast and wrong is just a faster way to break production.
+I build AI tools that hold up in production. Most of the code I ship now is written with agents, and the interesting part is not the writing. It is the loop around the writing, because an agent that produces code fast and wrong is just a faster way to break production.
 
 The loop has seven stages. Each one has an input, an actor, a gate, and an artifact. If a stage cannot name its gate, it is decoration.
 
