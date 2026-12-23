@@ -67,12 +67,11 @@ const Hero = () => {
             </a>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-brand-line border border-brand-line max-w-4xl">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-px bg-brand-line border border-brand-line max-w-4xl">
             {[
               ["BASE", "PHILADELPHIA, PA"],
               ["ROLE", "ASSOC. SWE @ ASCENSUS"],
               ["EDUCATION", "PENN STATE CS, DEC 2026"],
-              ["FOCUS", "AGENTS, EVALS, DEPLOYMENT"],
             ].map(([k, v]) => (
               <div key={k} className="bg-white px-5 py-4">
                 <p className="font-mono text-[10px] tracking-[0.3em] text-gray-600 mb-1">{k}</p>
