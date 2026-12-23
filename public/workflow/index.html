@@ -51,8 +51,6 @@ nav .links a:hover{color:var(--green);text-decoration:none}
 header{position:relative;overflow:hidden;padding:168px 0 72px}
 header .bg-grid{position:absolute;inset:0}
 header .wrap{position:relative;z-index:1}
-.boot{font-size:13px;margin-bottom:32px}
-.boot .g{color:var(--gray)} .boot .d{color:var(--dark)}
 .kicker{color:var(--dark);font-size:13px;letter-spacing:.1em;margin:0 0 24px;display:flex;align-items:center;gap:12px}
 .kicker .dot-live{width:8px;height:8px}
 h1{font-size:clamp(44px,7vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1.02;margin:0 0 32px;color:var(--ink)}
@@ -95,18 +93,6 @@ h2{font-size:clamp(34px,4.5vw,48px);font-weight:700;letter-spacing:-.02em;margin
 .stage[aria-selected="true"]{box-shadow:inset 0 0 0 1px var(--c),0 14px 30px -16px rgba(20,83,45,.28)}
 .arrow{align-self:center;flex:0 0 28px;text-align:center;color:var(--gray);font-size:16px;transition:color .2s}
 .arrow.pass{color:var(--green);font-weight:700}
-/* Tooltip: explains the step on hover and keyboard focus */
-.tip{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);width:240px;z-index:30;
-  background:var(--ink);color:#e9f2e6;text-align:left;padding:14px 16px;font-size:12.5px;line-height:1.6;
-  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;box-shadow:0 18px 36px -14px rgba(15,35,24,.45)}
-.tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
-  border:7px solid transparent;border-top-color:var(--ink)}
-.tip .tk{display:block;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--c);filter:brightness(1.7);margin-bottom:5px}
-.tip .tg{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(233,242,230,.25);color:#b7c9b3}
-.stage:hover .tip,.stage:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
-.stage:first-child .tip{left:0;transform:translate(0,6px)}
-.stage:first-child:hover .tip,.stage:first-child:focus-visible .tip{transform:translate(0,0)}
-.stage:first-child .tip::after{left:44px}
 .loopback{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;display:flex;align-items:center;gap:14px;
   color:var(--muted);font-size:12.5px}
 .loopback .ret{color:var(--learn);font-weight:700;white-space:nowrap}
@@ -146,7 +132,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .stage .snum{display:none}
   .stage .plain{margin-top:0}
   .arrow{transform:rotate(90deg);padding:4px 0;align-self:flex-start;margin-left:24px}
-  .tip{display:none}
   .loopback .track{display:none}
   header{padding:128px 0 56px}
   section{padding:64px 0 8px}
@@ -169,11 +154,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="boot" aria-hidden="true">
-      <p class="g" style="margin:0">workflow, secure shell session established</p>
-      <p class="d" style="margin:0">&gt; loading gates: plan, build, review, evals, ship, watch, learn .... OK</p>
-      <p class="d" style="margin:0">&gt; whoami</p>
-    </div>
     <p class="kicker"><span class="dot-live"></span>ABEL PRASAD // HOW I SHIP WITH AGENTS</p>
     <h1>Agents write code.<br>Gates decide <span class="hl">trust.</span><span class="blink">█</span></h1>
     <p class="lede">Agents write a lot of my code now. That part is easy. The hard part is knowing when to trust it. So I built gates: a written plan before code, a reviewer who did not write the diff, evals that grade the agent, and a production check after merge.</p>
@@ -195,7 +175,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="machine">
   <p class="prompt"><span class="br">[</span><span class="idx">01</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat state-machine.log</span></p>
   <h2>The state machine</h2>
-  <p class="sub">Work moves through seven states. Each state has a gate. Failing a gate sends work back, not forward. Hover a state for the short version. Click it for the full gate.</p>
+  <p class="sub">Seven states. Hover one to see its gate. Failing a gate sends work back.</p>
   <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
   <div class="machine">
     <div class="machine-head"><span>workflow.loop</span><span style="letter-spacing:.1em">7 states, hover to explore</span><span class="dot-live"></span></div>
@@ -226,7 +206,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="scorecard">
   <p class="prompt"><span class="br">[</span><span class="idx">03</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat scorecard.log</span></p>
   <h2>Scorecard</h2>
-  <p class="sub">Numbers with dates and sources. Fixture results and live results stay in separate rows. A stale row comes down or gets marked stale.</p>
+  <p class="sub">Dated numbers. Fixture and live results stay separate.</p>
   <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
   <div class="tblwrap"><table>
     <thead><tr><th>Measure</th><th>Result</th><th>Source</th><th>Date</th></tr></thead>
@@ -249,31 +229,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 const STAGES=[
  {id:"plan",name:"Plan",plain:"decide before code",color:"var(--plan)",
-  tip:"Research first, written plan, scope approved before any code exists.",
   text:"Flagship work starts as research and a written plan. I approve scope before code exists. The plan names the acceptance checks, so review later has something firmer than taste.",
   input:"A problem worth solving",actor:"Abel, research agents",gate:"Scope, risks, and verification written down. Abel approves.",artifact:"Plan file in the markdown vault"},
  {id:"build",name:"Build",plain:"small green commits",color:"var(--build)",
-  tip:"Agents build in isolated worktrees, one task each, small commits, each one green.",
   text:"Builders work in isolated worktrees, one task each. Small commits, each one green. If a change cannot be explained in one commit message, it is probably two changes.",
   input:"Approved plan, one task",actor:"Builder agent in a worktree",gate:"Typecheck, tests, and build pass before review.",artifact:"Commit sequence, three fixes in three commits"},
  {id:"review",name:"Review",plain:"fresh eyes, by risk",color:"var(--review)",
-  tip:"A fresh reviewer who did not write the diff checks it cold. Depth follows blast radius.",
   text:"The agent that wrote the code never approves it. A fresh reviewer reads the diff cold and reviews by risk, not line count. A two-line auth change gets more scrutiny than a two-hundred-line rename.",
   input:"A green diff",actor:"Fresh reviewer agent, then Abel",gate:"Machine review on every PR. Human approval scales with blast radius. Rollback written down.",artifact:"DOGSRUN audit, six PRs, caught before merge"},
  {id:"evals",name:"Evals",plain:"grade the agent",color:"var(--evals)",
-  tip:"Tests check code. Evals check the agent: right tool, right suspect, no invented IDs.",
   text:"Tests check code. Evals check the agent. Did it pick the right tool? Did it name the right suspect? Did it invent an ID? What did the answer cost in tokens and time?",
   input:"A claim someone wants to make",actor:"Eval harness, deterministic grader",gate:"A public claim needs a passing eval behind it. Fixture results get labeled as fixture results.",artifact:"Debrief scorecard, 17 cases, every tool covered"},
  {id:"ship",name:"Ship",plain:"migrations first",color:"var(--ship)",
-  tip:"Merges go in order, migrations before the code that needs them, prod checked after.",
   text:"Merges go in order, migrations first, CI green on each branch. Production gets checked after, not assumed.",
   input:"Approved, graded change",actor:"Abel, GitHub and Supabase CLIs",gate:"Preflight queries clean, migration before the code that needs it, prod returns 200.",artifact:"DOGSRUN PRs 48 to 53, merged in sequence"},
  {id:"watch",name:"Watch",plain:"diagnose, do not guess",color:"var(--watch)",
-  tip:"Debrief correlates GitHub, Vercel, and Supabase, then names a suspect with evidence.",
   text:"Shipping is where the questions start. Debrief correlates GitHub Actions, Vercel, and Supabase by commit SHA and deploy window, then returns a suspect, a confidence level, a timeline, and what evidence would change its mind.",
   input:"Production signals",actor:"Debrief, read-only",gate:"Secret scrubbing and an audit log on every call. Rollback stays advice until a human approves.",artifact:"Anticruelty diagnosis, 13 live against 6 seen, 17 seconds"},
  {id:"learn",name:"Learn",plain:"failures leave artifacts",color:"var(--learn)",
-  tip:"Incidents become eval cases. Repeated findings become rules. The loop gets smarter.",
   text:"Every failure leaves something behind. An incident becomes an eval case. A repeated review comment becomes a rule. A stale README claim gets deleted. The workflow is the thing that improves.",
   input:"An incident, a finding, a stale claim",actor:"Abel, memory vault",gate:"No incident closes without a case, a rule, or a written reason why neither fits.",artifact:"Alerts broken since May, found by audit, fixed in PR 49"}
 ];
@@ -282,10 +255,7 @@ STAGES.forEach((s,i)=>{
   const b=document.createElement("button");
   b.className="stage";b.style.setProperty("--c",s.color);b.setAttribute("role","tab");
   b.setAttribute("aria-selected",i===0?"true":"false");b.id="tab-"+s.id;
-  b.setAttribute("aria-describedby","tip-"+s.id);
-  b.innerHTML='<span class="sdot"></span><span><span class="snum">0'+(i+1)+'</span><span class="name">'+s.name+'</span><span class="plain">'+s.plain+'</span></span>'
-    +'<span class="tip" role="tooltip" id="tip-'+s.id+'"><span class="tk">State 0'+(i+1)+' · '+s.name+'</span>'+s.tip
-    +'<span class="tg">Gate: '+s.gate+'</span></span>';
+  b.innerHTML='<span class="sdot"></span><span><span class="snum">0'+(i+1)+'</span><span class="name">'+s.name+'</span><span class="plain">'+s.plain+'</span></span>';
   b.addEventListener("click",()=>{stopAuto();select(i);});
   b.addEventListener("mouseenter",()=>{stopAuto();select(i);});
   b.addEventListener("focus",()=>{stopAuto();select(i);});
