@@ -119,37 +119,12 @@ h2{font-size:clamp(34px,4.5vw,48px);font-weight:700;letter-spacing:-.02em;margin
 .field{background:#fff;padding:14px 16px}
 .field .k{font-size:10px;text-transform:uppercase;letter-spacing:.3em;color:var(--gray);display:block;margin-bottom:5px}
 .field .v{font-size:13.5px;line-height:1.55;color:var(--ink)}
-.loops{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
-.loop{border:1px dashed var(--line);background:#fff;padding:16px 20px;color:var(--muted);font-size:14px;line-height:1.65}
-.loop b{color:var(--ink)}
-.loop .tag{font-size:10px;text-transform:uppercase;letter-spacing:.25em;display:block;margin-bottom:4px;color:var(--c)}
-.diagrams{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.diagram{background:var(--panel);border:1px solid var(--line);padding:28px;overflow-x:auto;transition:border-color .25s,transform .25s,box-shadow .25s}
-.diagram:hover{border-color:rgba(22,163,74,.6);transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(20,83,45,.28)}
-.diagram h3{margin:0 0 6px;font-size:20px;color:var(--ink)}
-.diagram p{color:var(--muted);font-size:13.5px;margin:0 0 16px;line-height:1.65}
-.diagram summary{color:var(--muted);cursor:pointer;font-size:12.5px;margin-top:12px}
-.mermaid{font-size:12.5px;color:var(--muted);white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);padding:16px}
-.stages{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);padding:28px;position:relative;
-  transition:border-color .25s,transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(20,83,45,.28)}
-.card .num{font-size:12px;letter-spacing:.3em;color:var(--gray);display:block;margin-bottom:14px}
-.card h3{margin:0 0 12px;font-size:24px;color:var(--ink);letter-spacing:-.01em}
-.card h3:hover{color:var(--green)}
-.card p{color:var(--muted);margin:0 0 18px;font-size:14px;line-height:1.7}
-.gate{font-size:13.5px;background:var(--dim);padding:12px 16px;line-height:1.6;color:var(--ink)}
-.gate b{color:var(--dark);font-size:10px;text-transform:uppercase;letter-spacing:.25em;display:block;margin-bottom:3px}
-.artifact{font-size:12.5px;color:var(--gray);margin-top:14px}
-.artifact::before{content:"artifact: ";color:var(--dark)}
 .timeline{border-left:1px solid var(--line);margin:8px 0 0 8px;padding:0 0 0 32px;list-style:none}
 .timeline li{position:relative;padding:0 0 28px;color:var(--muted);font-size:14.5px;line-height:1.7;max-width:820px}
 .timeline li::before{content:"";position:absolute;left:-38px;top:7px;width:11px;height:11px;border-radius:50%;
   background:var(--c,var(--dark));border:2px solid var(--bg)}
 .timeline b{color:var(--ink)}
 .timeline .when{font-size:11px;color:var(--c,var(--dark));text-transform:uppercase;letter-spacing:.2em;display:block;margin-bottom:3px}
-.open{border:1px solid var(--amber);background:#fdf6ec;padding:18px 22px;color:var(--muted);font-size:14px;line-height:1.7;max-width:880px}
-.open b{color:var(--amber)}
 .tblwrap{overflow-x:auto;border:1px solid var(--line);background:#fff}
 table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
 th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);line-height:1.6}
@@ -158,24 +133,13 @@ td:first-child{color:var(--ink)}
 td.num{font-weight:700;white-space:nowrap;color:var(--dark)}
 tr:last-child td{border-bottom:none}
 tbody tr:hover{background:var(--dim)}
-.cast{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.cast .row{background:#fff;padding:18px 22px;font-size:13.5px;color:var(--muted);line-height:1.65}
-.cast .row:hover{background:var(--dim)}
-.cast .row b{color:var(--ink)}
-.cast .stage-tag{font-size:10px;text-transform:uppercase;letter-spacing:.25em;color:var(--c);display:block;margin-bottom:4px}
-.rules{list-style:none;padding:0;margin:0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);max-width:880px}
-.rules li{background:#fff;padding:16px 22px;font-size:14.5px;color:var(--ink)}
-.rules li::before{content:"PASS  ";font-size:11px;color:var(--dark);letter-spacing:.15em;font-weight:700}
-.install{background:var(--ink);padding:20px 24px;overflow-x:auto;max-width:880px}
-.install code{font-size:13.5px;color:#a7e8bd;white-space:nowrap}
-.install .dollar{color:#7d9184}
 footer{border-top:1px solid var(--line);margin-top:96px;padding:32px 0 48px;color:var(--gray);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){
   nav .links{display:none}
   .proof{grid-template-columns:repeat(2,1fr)}
   .fields{grid-template-columns:repeat(2,1fr)}
-  .diagrams,.stages,.cast,.loops{grid-template-columns:1fr}
+  
   .chain{flex-direction:column}
   .stage{text-align:left;display:flex;align-items:center;gap:14px;padding:16px 18px}
   .stage .sdot{margin:0;flex:none}
@@ -215,11 +179,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="lede">Agents write a lot of my code now. That part is easy. The hard part is knowing when to trust it. So I built gates: a written plan before code, a reviewer who did not write the diff, evals that grade the agent, and a production check after merge.</p>
     <div class="cta">
       <a class="btn primary" href="#case">./one_change_end_to_end</a>
-      <a class="btn ghost" href="#install">./install_dev_rules</a>
+      <a class="btn ghost" href="#scorecard">./scorecard</a>
     </div>
     <div class="proof">
       <a href="#case"><span class="k">Dogs live</span><span class="n" style="color:var(--ship)">1,468</span><span class="d">on DOGSRUN, 26 shelter sources, 16 states</span></a>
-      <a href="#watch"><span class="k">Diagnosis</span><span class="n" style="color:var(--watch)">17 sec</span><span class="d">to name the suspect in a real sync failure</span></a>
+      <a href="#case"><span class="k">Diagnosis</span><span class="n" style="color:var(--watch)">17 sec</span><span class="d">to name the suspect in a real sync failure</span></a>
       <a href="#scorecard"><span class="k">Fixture evals</span><span class="n" style="color:var(--evals)">17 / 17</span><span class="d">cases passing, labeled as fixture results</span></a>
       <a href="#scorecard"><span class="k">Tool tokens</span><span class="n" style="color:var(--plan)">5.5k</span><span class="d">for 10 Debrief tools, hard cap is 15</span></a>
     </div>
@@ -234,121 +198,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p class="sub">Work moves through seven states. Each state has a gate. Failing a gate sends work back, not forward. Hover a state for the short version. Click it for the full gate.</p>
   <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
   <div class="machine">
-    <div class="machine-head"><span>workflow.loop</span><span style="letter-spacing:.1em">7 states, 4 ways back</span><span class="dot-live"></span></div>
+    <div class="machine-head"><span>workflow.loop</span><span style="letter-spacing:.1em">7 states, hover to explore</span><span class="dot-live"></span></div>
     <div class="chain" role="tablist" aria-label="Workflow stages" id="chain"></div>
     <div class="loopback" aria-hidden="true">
       <span class="ret">↩ learn feeds plan</span><span class="track"></span><span>new case, new rule, next loop starts smarter</span>
     </div>
     <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
-    <div class="loops">
-      <div class="loop" style="--c:var(--review)"><span class="tag">Feedback loop 1</span><b>Review findings return to the builder.</b> The reviewer never fixes and approves the same diff.</div>
-      <div class="loop" style="--c:var(--evals)"><span class="tag">Feedback loop 2</span><b>A failed eval blocks the claim,</b> not just the merge. No passing eval, no public number.</div>
-      <div class="loop" style="--c:var(--watch)"><span class="tag">Feedback loop 3</span><b>A production incident becomes a new eval case,</b> so the same failure gets graded forever.</div>
-      <div class="loop" style="--c:var(--learn)"><span class="tag">Feedback loop 4</span><b>A repeated review finding becomes a rule,</b> a lint check, or a skill edit. Humans stop repeating themselves.</div>
-    </div>
   </div>
-  <noscript><p class="sub" style="margin-top:16px">Stages in order: 1 Plan, 2 Build, 3 Review, 4 Evals, 5 Ship, 6 Watch, 7 Learn. Each stage section below has the same detail.</p></noscript>
-</section>
-
-<section id="diagrams">
-  <p class="prompt"><span class="br">[</span><span class="idx">02</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat diagrams.log</span></p>
-  <h2>Same system, two diagrams</h2>
-  <p class="sub">Left: where a change can go, including the ways back. Right: who does what when production breaks.</p>
-  <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
-  <div class="diagrams">
-    <div class="diagram">
-      <h3>State diagram</h3>
-      <p>Forward is earned. Backwards is normal.</p>
-      <svg viewBox="0 0 540 380" role="img" aria-label="State diagram: Plan to Build to Review to Evals to Ship to Watch to Learn, with findings and blocked claims looping back to Build" style="width:100%;height:auto">
-        <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#456b50"/></marker></defs>
-        <g font-family="'JetBrains Mono',monospace" font-size="14" text-anchor="middle">
-          <circle cx="40" cy="60" r="10" fill="#0f2318"/>
-          <g><rect x="90" y="34" width="96" height="52" fill="#f1ecfa" stroke="#7c5cbf" stroke-width="2"/><text x="138" y="66" fill="#0f2318">Plan</text></g>
-          <g><rect x="232" y="34" width="96" height="52" fill="#eaf2fa" stroke="#2f6db3" stroke-width="2"/><text x="280" y="66" fill="#0f2318">Build</text></g>
-          <g><rect x="374" y="34" width="96" height="52" fill="#fdf3e3" stroke="#b45309" stroke-width="2"/><text x="422" y="66" fill="#0f2318">Review</text></g>
-          <g><rect x="374" y="164" width="96" height="52" fill="#faeef3" stroke="#be4b7a" stroke-width="2"/><text x="422" y="196" fill="#0f2318">Evals</text></g>
-          <g><rect x="232" y="164" width="96" height="52" fill="#e9f2e6" stroke="#15803d" stroke-width="2"/><text x="280" y="196" fill="#0f2318">Ship</text></g>
-          <g><rect x="90" y="164" width="96" height="52" fill="#e6f3f4" stroke="#0e7c86" stroke-width="2"/><text x="138" y="196" fill="#0f2318">Watch</text></g>
-          <g><rect x="90" y="294" width="96" height="52" fill="#faf0e8" stroke="#c2622d" stroke-width="2"/><text x="138" y="326" fill="#0f2318">Learn</text></g>
-          <circle cx="250" cy="320" r="12" fill="none" stroke="#0f2318" stroke-width="2"/><circle cx="250" cy="320" r="5" fill="#0f2318"/>
-        </g>
-        <g stroke="#456b50" stroke-width="2" fill="none" marker-end="url(#ah)">
-          <path d="M52 60 H84"/><path d="M188 60 H226"/><path d="M330 60 H368"/>
-          <path d="M422 88 V158"/><path d="M372 190 H334"/><path d="M230 190 H192"/>
-          <path d="M138 218 V288"/><path d="M188 320 H232"/>
-        </g>
-        <path d="M400 34 C 380 6, 310 6, 292 28" stroke="#b45309" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/>
-        <path d="M374 178 C 300 130, 300 100, 292 92" stroke="#be4b7a" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/>
-        <path d="M90 320 C 30 320, 30 100, 84 74" stroke="#c2622d" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/>
-        <g font-family="'JetBrains Mono',monospace" font-size="11.5" fill="#456b50">
-          <text x="192" y="48">approved</text><text x="428" y="128">approved</text>
-          <text x="330" y="160">graded pass</text><text x="196" y="178">checked</text>
-          <text x="146" y="258">incident</text>
-          <text x="292" y="16" fill="#b45309">findings go back</text>
-          <text x="306" y="126" fill="#be4b7a">claim blocked</text>
-          <text x="8" y="210" fill="#c2622d" transform="rotate(-90 14 210)">new case, new rule</text>
-        </g>
-      </svg>
-      <details><summary>Mermaid source</summary>
-      <pre class="mermaid">stateDiagram-v2
-    [*] --&gt; Plan
-    Plan --&gt; Build: scope approved
-    Build --&gt; Review: tests green
-    Review --&gt; Build: findings
-    Review --&gt; Evals: diff approved
-    Evals --&gt; Build: claim blocked
-    Evals --&gt; Ship: graded pass
-    Ship --&gt; Watch: prod checked
-    Watch --&gt; Learn: incident or clean run
-    Learn --&gt; Plan: new case, new rule
-    Learn --&gt; [*]</pre></details>
-    </div>
-    <div class="diagram">
-      <h3>When production breaks</h3>
-      <p>Debrief reads. A human decides. Nothing writes on its own.</p>
-      <svg viewBox="0 0 540 430" role="img" aria-label="Flowchart: sync fails, Debrief correlates GitHub Vercel Supabase, returns suspect confidence timeline falsifier, human decides fix or check falsifier, incident becomes eval case" style="width:100%;height:auto">
-        <defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#456b50"/></marker></defs>
-        <g font-family="'JetBrains Mono',monospace" font-size="13.5" text-anchor="middle">
-          <g><rect x="140" y="10" width="260" height="46" fill="#fbeaea" stroke="#b91c1c" stroke-width="2"/><text x="270" y="39" fill="#0f2318">Sync fails at 3 AM</text></g>
-          <g><rect x="90" y="86" width="360" height="46" fill="#eaf2fa" stroke="#2f6db3" stroke-width="2"/><text x="270" y="115" fill="#0f2318">Debrief correlates GitHub, Vercel, Supabase</text></g>
-          <g><rect x="90" y="162" width="360" height="46" fill="#e6f3f4" stroke="#0e7c86" stroke-width="2"/><text x="270" y="191" fill="#0f2318">Suspect, confidence, timeline, falsifier</text></g>
-          <g><path d="M270 238 L370 282 L270 326 L170 282 Z" fill="#fdf3e3" stroke="#b45309" stroke-width="2"/><text x="270" y="288" fill="#0f2318">Human agrees?</text></g>
-          <g><rect x="30" y="356" width="220" height="46" fill="#e9f2e6" stroke="#15803d" stroke-width="2"/><text x="140" y="385" fill="#0f2318">Fix, human approved</text></g>
-          <g><rect x="300" y="356" width="220" height="46" fill="#faeef3" stroke="#be4b7a" stroke-width="2"/><text x="410" y="385" fill="#0f2318">Check the falsifier</text></g>
-        </g>
-        <g stroke="#456b50" stroke-width="2" fill="none" marker-end="url(#ah2)">
-          <path d="M270 58 V80"/><path d="M270 134 V156"/><path d="M270 210 V232"/>
-          <path d="M196 306 L146 350"/><path d="M344 306 L404 350"/>
-        </g>
-        <path d="M520 379 C 532 260, 500 190, 456 188" stroke="#be4b7a" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#ah2)"/>
-        <g font-family="'JetBrains Mono',monospace" font-size="12">
-          <text x="150" y="332" fill="#15803d">yes</text><text x="382" y="332" fill="#be4b7a">no, loop back</text>
-        </g>
-      </svg>
-      <p style="margin-top:12px">After the fix, the incident becomes an eval case. It gets graded on every run from then on.</p>
-      <details><summary>Mermaid source</summary>
-      <pre class="mermaid">flowchart TD
-    A[Sync fails at 3 AM] --&gt; B[Debrief correlates GitHub, Vercel, Supabase]
-    B --&gt; C[Suspect, confidence, timeline, falsifier]
-    C --&gt; D{Human agrees?}
-    D --&gt;|yes| E[Fix or rollback, human approved]
-    D --&gt;|no| F[Check the falsifier evidence]
-    F --&gt; B
-    E --&gt; G[Incident becomes an eval case]</pre></details>
-    </div>
-  </div>
-</section>
-
-<section id="stages">
-  <p class="prompt"><span class="br">[</span><span class="idx">03</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat stages.log</span></p>
-  <h2>Stage by stage</h2>
-  <p class="sub">What happens, the gate, and one real artifact per stage. Tools show up where they do a job.</p>
-  <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
-  <div class="stages" id="stageCards"></div>
+  <noscript><p class="sub" style="margin-top:16px">Stages in order: 1 Plan, 2 Build, 3 Review, 4 Evals, 5 Ship, 6 Watch, 7 Learn. Hover or tap a state for its gate.</p></noscript>
 </section>
 
 <section id="case">
-  <p class="prompt"><span class="br">[</span><span class="idx">04</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat case-study.log</span></p>
+  <p class="prompt"><span class="br">[</span><span class="idx">02</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat case-study.log</span></p>
   <h2>One change, end to end</h2>
   <p class="sub">The DOGSRUN audit hardening, Dec 22 to 23, 2026. Six pull requests, two database migrations, one stop in the middle.</p>
   <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
@@ -360,11 +221,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <li style="--c:var(--watch)"><span class="when">Watch</span><b>Debrief verified the result.</b> Production deployment ready, Supabase advisors and error logs readable through the same tools that caught the earlier sync failure in 17 seconds.</li>
     <li style="--c:var(--learn)"><span class="when">Learn</span><b>Open item stays open.</b> The alert fix does not recover alerts missed since May. Whether to send a catch-up digest to rescues is still my call to make, with the rescue team.</li>
   </ol>
-  <div class="open"><b>Open, on purpose:</b> missed alerts since May do not come back with the fix. The catch-up digest decision is labeled open here because it is open in real life too.</div>
 </section>
 
 <section id="scorecard">
-  <p class="prompt"><span class="br">[</span><span class="idx">05</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat scorecard.log</span></p>
+  <p class="prompt"><span class="br">[</span><span class="idx">03</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat scorecard.log</span></p>
   <h2>Scorecard</h2>
   <p class="sub">Numbers with dates and sources. Fixture results and live results stay in separate rows. A stale row comes down or gets marked stale.</p>
   <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
@@ -375,61 +235,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <tr><td>Debrief diagnosis, real incident</td><td class="num">17 sec</td><td>Anticruelty sync: 13 live, 6 seen, guard refused the hide</td><td>Dec 22, 2026</td></tr>
       <tr><td>Debrief eval cases, fixture</td><td class="num">17 / 17</td><td>Tool choice, diagnosis, hallucinated IDs, secret scrubbing, token budget</td><td>Dec 23, 2026</td></tr>
       <tr><td>Debrief eval cases, live model</td><td class="num">not yet</td><td>Transcript grading built. No live claim until real runs are graded.</td><td>Dec 23, 2026</td></tr>
-      <tr><td>Debrief tests</td><td class="num">127 / 127</td><td>Unit, contract, and eval suites, typecheck and build green</td><td>Dec 23, 2026</td></tr>
       <tr><td>Tool definition tokens</td><td class="num">about 5.5k</td><td>10 tools measured. Hard cap 15 tools, enforced by test.</td><td>Dec 23, 2026</td></tr>
-      <tr><td>Open findings</td><td class="num">1 named</td><td>Oldest: catch-up digest for alerts missed since May</td><td>Dec 23, 2026</td></tr>
     </tbody>
   </table></div>
-</section>
-
-<section id="cast">
-  <p class="prompt"><span class="br">[</span><span class="idx">06</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat supporting-cast.log</span></p>
-  <h2>The supporting cast</h2>
-  <p class="sub">Skills and tools, grouped by the stage where they earn their keep. This list is the end of the story, not the start.</p>
-  <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
-  <div class="cast">
-    <div class="row" style="--c:var(--plan)"><span class="stage-tag">Plan</span><b>Research agents, markdown vault.</b> Plans and decisions live as files I can grep, not chat history.</div>
-    <div class="row" style="--c:var(--build)"><span class="stage-tag">Build</span><b>Claude Code, Herdr, git worktrees.</b> Parallel builders, one task each, no shared working tree.</div>
-    <div class="row" style="--c:var(--review)"><span class="stage-tag">Review</span><b>risk-tiered-review.</b> Review depth follows blast radius, not line count.</div>
-    <div class="row" style="--c:var(--evals)"><span class="stage-tag">Evals</span><b>Debrief eval harness.</b> Grades tool choice, diagnosis, invented IDs, cost, and time.</div>
-    <div class="row" style="--c:var(--ship)"><span class="stage-tag">Ship</span><b>GitHub Actions, Vercel, Supabase.</b> Migrations before code, CI green per branch, prod checked after.</div>
-    <div class="row" style="--c:var(--watch)"><span class="stage-tag">Watch</span><b>Debrief.</b> My MCP deploy-debug server. Private while the launch audit finishes.</div>
-    <div class="row" style="--c:var(--learn)"><span class="stage-tag">Learn</span><b>Memory vault.</b> Incidents become cases and rules, so the same lesson does not need learning twice.</div>
-    <div class="row" style="--c:var(--build)"><span class="stage-tag">Everywhere</span><b>dev-rules.</b> The repo that carries the skills, tools, and install command.</div>
-  </div>
-</section>
-
-<section id="rules">
-  <p class="prompt"><span class="br">[</span><span class="idx">07</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat rules.log</span></p>
-  <h2>Rules I will not break</h2>
-  <p class="sub">Short list. Each one exists because the opposite already cost somebody something.</p>
-  <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
-  <ul class="rules">
-    <li>The writer never approves its own merge.</li>
-    <li>No public claim without evidence behind it.</li>
-    <li>Secrets never enter a repo, a chat, or a log.</li>
-    <li>Read-only first. Write access needs an approval gate and evals that prove the read side.</li>
-    <li>If a number on this page goes stale, it comes down.</li>
-  </ul>
-</section>
-
-<section id="install">
-  <p class="prompt"><span class="br">[</span><span class="idx">08</span><span class="br">]</span> <span class="idx">abel@portfolio</span><span class="br">:</span><span class="path">~/portfolio</span><span class="br">$ </span><span class="cmd">cat install.log</span></p>
-  <h2>Install dev-rules</h2>
-  <p class="sub">One repo, one command. If a gate on this page looks weak, tell me which one and why. That feedback is the useful kind.</p>
-  <p class="rule" aria-hidden="true">────────────────────────────────────────────────────────────────</p>
-  <div class="install"><code><span class="dollar">$</span> git clone https://github.com/abelprasad/dev-rules.git &amp;&amp; bash dev-rules/scripts/install.sh --all</code></div>
-  <div class="cta" style="margin-top:32px;margin-bottom:0">
-    <a class="btn primary" href="https://github.com/abelprasad/dev-rules">./dev_rules_github</a>
-    <a class="btn ghost" href="/">./portfolio</a>
-    <a class="btn ghost" href="mailto:abelprasad4@gmail.com">./email_me</a>
-  </div>
 </section>
 
 </main>
 <footer><div class="wrap">
   <span>Abel Prasad, Philadelphia. Page updated Dec 23, 2026.</span>
-  <span><a href="/">abelprasad.dev</a> · <a href="https://github.com/abelprasad">github.com/abelprasad</a></span>
+  <span><a href="/">abelprasad.dev</a> · <a href="https://github.com/abelprasad/dev-rules">dev-rules</a> · <a href="https://github.com/abelprasad">github.com/abelprasad</a></span>
 </div></footer>
 
 <script>
@@ -463,7 +277,7 @@ const STAGES=[
   text:"Every failure leaves something behind. An incident becomes an eval case. A repeated review comment becomes a rule. A stale README claim gets deleted. The workflow is the thing that improves.",
   input:"An incident, a finding, a stale claim",actor:"Abel, memory vault",gate:"No incident closes without a case, a rule, or a written reason why neither fits.",artifact:"Alerts broken since May, found by audit, fixed in PR 49"}
 ];
-const chain=document.getElementById("chain"),panel=document.getElementById("panel"),cards=document.getElementById("stageCards");
+const chain=document.getElementById("chain"),panel=document.getElementById("panel");
 STAGES.forEach((s,i)=>{
   const b=document.createElement("button");
   b.className="stage";b.style.setProperty("--c",s.color);b.setAttribute("role","tab");
@@ -477,10 +291,6 @@ STAGES.forEach((s,i)=>{
   b.addEventListener("focus",()=>{stopAuto();select(i);});
   chain.appendChild(b);
   if(i<STAGES.length-1){const a=document.createElement("span");a.className="arrow";a.textContent="→";a.setAttribute("aria-hidden","true");chain.appendChild(a);}
-  const c=document.createElement("article");
-  c.className="card";c.id=s.id;c.style.setProperty("--c",s.color);
-  c.innerHTML='<span class="num">0'+(i+1)+' // '+s.name.toUpperCase()+'</span><h3>'+s.name+'</h3><p>'+s.text+'</p><div class="gate"><b>Gate</b>'+s.gate+'</div><div class="artifact">'+s.artifact+'</div>';
-  cards.appendChild(c);
 });
 function select(i){
   const s=STAGES[i];
