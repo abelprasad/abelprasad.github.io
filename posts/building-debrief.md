@@ -1,6 +1,6 @@
 ---
 title: "Debrief: Why My MCP Server Has 14 Tools and the Official Ones Have Hundreds"
-date: "2026-12-23"
+date: "2026-12-22"
 tags: ["AI", "MCP", "Projects", "TypeScript"]
 excerpt: "I built an MCP server that answers one question, why did production break, by correlating GitHub, Vercel, and Supabase. It diagnosed a real failure in 17 seconds."
 ---

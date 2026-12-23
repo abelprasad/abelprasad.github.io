@@ -1,6 +1,6 @@
 ---
 title: "How I Ship With Agents"
-date: "2026-12-23"
+date: "2026-12-21"
 tags: ["AI", "Workflow", "Agents"]
 excerpt: "Plan, build, review, evals, ship, watch, learn. The loop I run with AI agents, the gates at each step, and the proof it survives production."
 ---
