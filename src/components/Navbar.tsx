@@ -1,9 +1,75 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
+const SECTIONS = ['experience', 'projects', 'stack', 'contact'] as const;
+type Section = (typeof SECTIONS)[number];
+type NavId = Section | 'workflow' | 'blog';
+
 const Navbar = () => {
-  const { pathname } = useLocation();
-  const anchor = (hash: string) => pathname === '/' ? hash : `/${hash}`;
+  const { pathname, hash } = useLocation();
+  const [activeSection, setActiveSection] = useState<Section | null>(null);
+
+  // Page-based active state wins over scroll position.
+  const pageActive: NavId | null = pathname.startsWith('/blog')
+    ? 'blog'
+    : pathname.startsWith('/projects')
+      ? 'projects'
+      : null;
+
+  // Scrollspy for the home page sections.
+  useEffect(() => {
+    if (pathname !== '/') {
+      setActiveSection(null);
+      return;
+    }
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const probe = window.scrollY + Math.min(200, window.innerHeight * 0.35);
+      let current: Section | null = null;
+      for (const id of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= probe) current = id;
+      }
+      // Contact is short, so force it when the page bottom is reached.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = 'contact';
+      }
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [pathname, hash]);
+
+  const active: NavId | null = pageActive ?? (pathname === '/' ? activeSection : null);
+  const anchor = (id: Section) => (pathname === '/' ? `#${id}` : `/#${id}`);
+
+  const linkClass = (id: NavId) =>
+    active === id
+      ? 'text-brand-darkGreen font-bold underline decoration-brand-green decoration-2 underline-offset-8 transition-colors'
+      : 'hover:text-brand-green transition-colors';
+
+  const sectionLink = (id: Section, label: string) => (
+    <a
+      href={anchor(id)}
+      onClick={() => pathname === '/' && setActiveSection(id)}
+      aria-current={active === id ? (pageActive === id ? 'page' : 'location') : undefined}
+      className={linkClass(id)}
+    >
+      {label}
+    </a>
+  );
 
   return (
     <nav className="fixed top-0 w-full z-50 px-6 py-5 flex justify-between items-center backdrop-blur-md bg-brand-black/70 border-b border-brand-line">
@@ -12,12 +78,18 @@ const Navbar = () => {
       </Link>
       <div className="flex items-center gap-6">
         <div className="space-x-8 text-[11px] font-mono uppercase tracking-[0.1em] text-brand-muted hidden md:flex">
-          <a href={anchor('#experience')} className="hover:text-brand-green transition-colors">Experience</a>
-          <a href={anchor('#projects')} className="hover:text-brand-green transition-colors">Projects</a>
-          <a href={anchor('#stack')} className="hover:text-brand-green transition-colors">Stack</a>
-          <a href="/workflow/" className="hover:text-brand-green transition-colors">Workflow</a>
-          <Link to="/blog" className="hover:text-brand-green transition-colors">Blog</Link>
-          <a href={anchor('#contact')} className="hover:text-brand-green transition-colors">Contact</a>
+          {sectionLink('experience', 'Experience')}
+          {sectionLink('projects', 'Projects')}
+          {sectionLink('stack', 'Stack')}
+          <a href="/workflow/" className={linkClass('workflow')}>Workflow</a>
+          <Link
+            to="/blog"
+            aria-current={active === 'blog' ? 'page' : undefined}
+            className={linkClass('blog')}
+          >
+            Blog
+          </Link>
+          {sectionLink('contact', 'Contact')}
         </div>
         <span className="hidden sm:flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] text-brand-muted">
           <span className="status-dot inline-block w-1.5 h-1.5 rounded-full bg-brand-green text-brand-green"></span>
