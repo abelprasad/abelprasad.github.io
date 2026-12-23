@@ -133,7 +133,7 @@ const Navbar = () => {
       {menuOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden absolute top-full left-0 right-0 backdrop-blur-md bg-brand-black/95 border-b border-brand-line text-[12px] font-mono uppercase tracking-[0.1em] text-brand-muted"
+          className="md:hidden absolute top-full left-0 right-0 bg-[#fafaf7] border-b border-brand-line shadow-[0_18px_30px_-18px_rgba(20,83,45,0.35)] text-[12px] font-mono uppercase tracking-[0.1em] text-brand-muted"
         >
           {sectionLink('experience', 'Experience', mobileItem)}
           {sectionLink('projects', 'Projects', mobileItem)}
