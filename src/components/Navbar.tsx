@@ -11,6 +11,12 @@ const Navbar = () => {
     const id = hash.slice(1) as Section;
     return SECTIONS.includes(id) ? id : null;
   });
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Close the mobile menu whenever the route changes.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname, hash]);
 
   // Page-based active state wins over scroll position.
   const pageActive: NavId | null = pathname.startsWith('/blog')
@@ -63,16 +69,21 @@ const Navbar = () => {
       ? 'text-brand-darkGreen font-bold underline decoration-brand-green decoration-2 underline-offset-8 transition-colors'
       : 'hover:text-brand-green transition-colors';
 
-  const sectionLink = (id: Section, label: string) => (
+  const sectionLink = (id: Section, label: string, extra = '') => (
     <a
       href={anchor(id)}
-      onClick={() => pathname === '/' && setActiveSection(id)}
+      onClick={() => {
+        if (pathname === '/') setActiveSection(id);
+        setMenuOpen(false);
+      }}
       aria-current={active === id ? (pageActive === id ? 'page' : 'location') : undefined}
-      className={linkClass(id)}
+      className={`${linkClass(id)} ${extra}`}
     >
       {label}
     </a>
   );
+
+  const mobileItem = 'block px-6 py-3.5 border-b border-brand-line last:border-b-0';
 
   return (
     <nav className="fixed top-0 w-full z-50 px-6 py-5 flex justify-between items-center backdrop-blur-md bg-brand-black/70 border-b border-brand-line">
@@ -108,7 +119,39 @@ const Navbar = () => {
           <span className="status-dot inline-block w-1.5 h-1.5 rounded-full bg-brand-green text-brand-green"></span>
           ONLINE
         </span>
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav-menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          className="md:hidden font-mono text-brand-darkGreen border border-brand-line px-3 py-1.5 text-sm leading-none hover:text-brand-green transition-colors"
+        >
+          {menuOpen ? '✕' : '☰'}
+        </button>
       </div>
+      {menuOpen && (
+        <div
+          id="mobile-nav-menu"
+          className="md:hidden absolute top-full left-0 right-0 backdrop-blur-md bg-brand-black/95 border-b border-brand-line text-[12px] font-mono uppercase tracking-[0.1em] text-brand-muted"
+        >
+          {sectionLink('experience', 'Experience', mobileItem)}
+          {sectionLink('projects', 'Projects', mobileItem)}
+          {sectionLink('stack', 'Stack', mobileItem)}
+          <a href="/workflow/" onClick={() => setMenuOpen(false)} className={`${linkClass('workflow')} ${mobileItem}`}>
+            Workflow
+          </a>
+          <Link
+            to="/blog"
+            onClick={() => setMenuOpen(false)}
+            aria-current={active === 'blog' ? 'page' : undefined}
+            className={`${linkClass('blog')} ${mobileItem}`}
+          >
+            Blog
+          </Link>
+          {sectionLink('contact', 'Contact', mobileItem)}
+        </div>
+      )}
     </nav>
   );
 };

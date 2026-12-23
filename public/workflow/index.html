@@ -121,7 +121,19 @@ tr:last-child td{border-bottom:none}
 tbody tr:hover{background:var(--dim)}
 footer{border-top:1px solid var(--line);margin-top:96px;padding:32px 0 48px;color:var(--gray);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:767px){nav .links{display:none}}
+.menu-btn{display:none;font-family:var(--mono);font-size:14px;line-height:1;color:var(--dark);background:transparent;border:1px solid var(--line);padding:6px 12px;cursor:pointer}
+.menu-btn:hover{color:var(--green)}
+.mobile-menu{display:none}
+@media(max-width:767px){
+  nav .links{display:none}
+  .menu-btn{display:block}
+  .mobile-menu{position:absolute;top:100%;left:0;right:0;background:rgba(250,250,247,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:14px 24px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .mobile-menu a:last-child{border-bottom:none}
+  .mobile-menu a:hover{color:var(--green);text-decoration:none}
+  .mobile-menu a[aria-current="page"]{color:var(--dark);font-weight:700;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;text-underline-offset:8px}
+}
 @media(max-width:639px){.online{display:none}}
 @media(max-width:900px){
   .proof{grid-template-columns:repeat(2,1fr)}
@@ -151,6 +163,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a href="/workflow/" aria-current="page">Workflow</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
     </div>
     <span class="online"><span class="dot-live"></span>ONLINE</span>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Open menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobile-nav-menu">
+    <a href="/#experience">Experience</a>
+    <a href="/#projects">Projects</a>
+    <a href="/#stack">Stack</a>
+    <a href="/workflow/" aria-current="page">Workflow</a>
+    <a href="/blog">Blog</a>
+    <a href="/#contact">Contact</a>
   </div>
 </nav>
 
@@ -270,6 +291,14 @@ chain.addEventListener("keydown",e=>{
   if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();const n=(cur+1)%STAGES.length;select(n);document.getElementById("tab-"+STAGES[n].id).focus();}
   if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();const n=(cur-1+STAGES.length)%STAGES.length;select(n);document.getElementById("tab-"+STAGES[n].id).focus();}
 });
+const menuBtn=document.querySelector(".menu-btn"),mobileMenu=document.getElementById("mobile-nav-menu");
+menuBtn.addEventListener("click",()=>{
+  const open=mobileMenu.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded",open?"true":"false");
+  menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu");
+  menuBtn.textContent=open?"✕":"☰";
+});
+mobileMenu.addEventListener("click",e=>{if(e.target.closest("a")){mobileMenu.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.textContent="☰";}});
 </script>
 </body>
 </html>
