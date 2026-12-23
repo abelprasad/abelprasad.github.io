@@ -15,6 +15,7 @@ const Navbar = () => {
           <a href={anchor('#experience')} className="hover:text-brand-green transition-colors">Experience</a>
           <a href={anchor('#projects')} className="hover:text-brand-green transition-colors">Projects</a>
           <a href={anchor('#stack')} className="hover:text-brand-green transition-colors">Stack</a>
+          <a href="/workflow/" className="hover:text-brand-green transition-colors">Workflow</a>
           <Link to="/blog" className="hover:text-brand-green transition-colors">Blog</Link>
           <a href={anchor('#contact')} className="hover:text-brand-green transition-colors">Contact</a>
         </div>
