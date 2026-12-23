@@ -72,7 +72,7 @@ const Hero = () => {
               ["BASE", "PHILADELPHIA, PA"],
               ["ROLE", "ASSOC. SWE @ ASCENSUS"],
               ["EDUCATION", "PENN STATE CS, DEC 2026"],
-              ["FOCUS", "MCP + AGENTS"],
+              ["FOCUS", "AGENTS, EVALS, DEPLOYMENT"],
             ].map(([k, v]) => (
               <div key={k} className="bg-white px-5 py-4">
                 <p className="font-mono text-[10px] tracking-[0.3em] text-gray-600 mb-1">{k}</p>
