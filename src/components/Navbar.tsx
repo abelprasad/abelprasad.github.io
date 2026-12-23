@@ -76,7 +76,17 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-0 w-full z-50 px-6 py-5 flex justify-between items-center backdrop-blur-md bg-brand-black/70 border-b border-brand-line">
-      <Link to="/" className="font-mono text-sm font-bold tracking-[0.15em] hover:text-brand-green transition-colors">
+      <Link
+        to="/"
+        onClick={() => {
+          // Already home: same-route Link does not scroll, so go to top ourselves.
+          if (pathname === '/') {
+            setActiveSection(null);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }}
+        className="font-mono text-sm font-bold tracking-[0.15em] hover:text-brand-green transition-colors"
+      >
         <span className="text-brand-darkGreen">abel@portfolio</span><span className="text-brand-muted">:~$</span><span className="blink text-brand-green">█</span>
       </Link>
       <div className="flex items-center gap-6">
