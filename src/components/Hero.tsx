@@ -72,8 +72,8 @@ const Hero = () => {
               ["BASE", "PHILADELPHIA, PA"],
               ["ROLE", "ASSOC. SWE @ ASCENSUS"],
               ["EDUCATION", "PENN STATE CS, DEC 2026"],
-            ].map(([k, v]) => (
-              <div key={k} className="bg-white px-5 py-4">
+            ].map(([k, v], i) => (
+              <div key={k} className={`bg-white px-5 py-4 ${i === 2 ? "col-span-2 md:col-span-1" : ""}`}>
                 <p className="font-mono text-[10px] tracking-[0.3em] text-gray-600 mb-1">{k}</p>
                 <p className="font-mono text-xs md:text-sm text-brand-ink">{v}</p>
               </div>
