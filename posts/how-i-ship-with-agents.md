@@ -1,9 +1,11 @@
 ---
 title: "How I Ship With Agents"
-date: "2026-12-21"
+date: "2026-10-14"
 tags: ["AI", "Workflow", "Agents"]
 excerpt: "Plan, build, review, evals, ship, watch, learn. The loop I run with AI agents, the gates at each step, and the proof it survives production."
 ---
+
+*Updated December 2026 with current proof numbers.*
 
 I build AI tools that hold up in production. Most of the code I ship now is written with agents, and the interesting part is not the writing. It is the loop around the writing, because an agent that produces code fast and wrong is just a faster way to break production.
 

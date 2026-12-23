@@ -1,9 +1,11 @@
 ---
 title: "Debrief: Why My MCP Server Has 14 Tools and the Official Ones Have Hundreds"
-date: "2026-12-22"
+date: "2026-11-18"
 tags: ["AI", "MCP", "Projects", "TypeScript"]
 excerpt: "I built an MCP server that answers one question, why did production break, by correlating GitHub, Vercel, and Supabase. It diagnosed a real failure in 17 seconds."
 ---
+
+*Updated December 2026 as connectors and evals landed.*
 
 A nightly sync job failed on DOGSRUN, the rescue platform I run. One shelter source reported 13 live dogs where the sync expected 6, the mass-hide guard refused to hide the difference, and the job stopped. Correct behavior. Bad morning. Figuring out which of the 26 sources tripped it, and whether the deploy from the night before had anything to do with it, meant opening GitHub Actions, then Vercel, then Supabase, and lining up timestamps by eye.
 
