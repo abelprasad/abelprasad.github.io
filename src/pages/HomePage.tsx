@@ -63,8 +63,8 @@ const About = () => (
             I finished my B.S. in Computer Science at Penn State Abington in Dec 2026.
           </p>
           <p className="text-brand-muted leading-relaxed">
-            I like systems with real users and real consequences, the kind where a bad sync
-            means a dog does not get seen. So I build guardrails first, measure whether the
+            I like systems with real users and real consequences, the kind where a bad deploy
+            breaks someone's actual workday. So I build guardrails first, measure whether the
             agent actually did the job, and keep the human in charge of anything that writes.
           </p>
           <p className="text-brand-muted leading-relaxed">
