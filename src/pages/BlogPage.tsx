@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import PageKicker from '../components/PageKicker';
 import BlogCard from '../components/BlogCard';
 import { allPosts } from '../data/posts';
 
@@ -14,8 +15,8 @@ const BlogPage = () => {
   return (
     <main className="antialiased min-h-screen">
       <Navbar />
-      <section className="pt-32 pb-16 px-6">
-        <div className="max-w-7xl mx-auto">
+      <section className="pt-32 pb-16">
+        <div className="page-shell">
           <button
             onClick={() => navigate('/')}
             className="flex items-center gap-2 text-brand-muted hover:text-brand-darkGreen transition-colors mb-12"
@@ -24,6 +25,7 @@ const BlogPage = () => {
             Back to Home
           </button>
           <div className="mb-10">
+            <PageKicker />
             <h1 className="text-5xl md:text-6xl font-bold mb-6">Blog</h1>
             <p className="text-brand-muted text-lg">Thoughts on building software, AI, and the occasional late-night debugging session.</p>
           </div>

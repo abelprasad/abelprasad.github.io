@@ -7,7 +7,10 @@ type NavId = Section | 'workflow' | 'blog';
 
 const Navbar = () => {
   const { pathname, hash } = useLocation();
-  const [activeSection, setActiveSection] = useState<Section | null>(null);
+  const [activeSection, setActiveSection] = useState<Section | null>(() => {
+    const id = hash.slice(1) as Section;
+    return SECTIONS.includes(id) ? id : null;
+  });
 
   // Page-based active state wins over scroll position.
   const pageActive: NavId | null = pathname.startsWith('/blog')

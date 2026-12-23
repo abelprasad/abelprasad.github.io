@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import PageKicker from './PageKicker';
 
 const BOOT_LINES = [
   'portfolio, secure shell session established',
@@ -27,11 +28,11 @@ const Hero = () => {
 
   return (
     <section
-      className="relative min-h-screen flex flex-col justify-center px-6 overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
       onClick={() => setSkipped(true)}
     >
       <div aria-hidden="true" className="bg-grid bg-grid-fade absolute inset-0" />
-      <div className="relative z-10 max-w-7xl mx-auto w-full pt-28 pb-16">
+      <div className="relative z-10 page-shell pt-28 pb-16">
         {/* boot sequence */}
         <div className="font-mono text-xs md:text-sm mb-8 min-h-[6.5rem]" aria-hidden={!done}>
           {BOOT_LINES.slice(0, linesDone).map((line, i) => (
@@ -43,10 +44,7 @@ const Hero = () => {
         </div>
 
         <div style={{ opacity: done ? 1 : 0.25, transition: 'opacity 0.4s' }}>
-          <p className="font-mono text-brand-darkGreen text-xs md:text-sm tracking-[0.1em] mb-6 flex items-center gap-3">
-            <span className="status-dot inline-block w-2 h-2 rounded-full bg-brand-green text-brand-green"></span>
-            ABEL PRASAD // AI ENGINEER
-          </p>
+          <PageKicker />
           <h1 className="font-mono text-5xl md:text-8xl font-bold tracking-tighter leading-[1.02] mb-8">
             I build AI tools<br />
             that work at <span className="text-brand-green">3 AM.</span>

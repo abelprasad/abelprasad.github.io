@@ -25,9 +25,13 @@
   --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg);color:var(--body);font-family:var(--mono);line-height:1.65;font-size:16px}
 ::selection{background:var(--green);color:#fff}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#b7c9b3;border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:var(--green)}
 body::after{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E")}
 a{color:var(--dark);text-decoration:none}
@@ -149,7 +153,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kicker"><span class="dot-live"></span>ABEL PRASAD // HOW I SHIP WITH AGENTS</p>
+    <p class="kicker"><span class="dot-live"></span>ABEL PRASAD // AI ENGINEER</p>
     <h1>Agents write code.<br>Gates decide <span class="hl">trust.</span><span class="blink">█</span></h1>
     <p class="lede">Agents write a lot of my code now. That part is easy. The hard part is knowing when to trust it. So I built gates: a written plan before code, a reviewer who did not write the diff, evals that grade the agent, and a production check after merge.</p>
     <div class="cta">

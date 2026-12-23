@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import PageKicker from '../components/PageKicker';
 import { allPosts, formatDate } from '../data/posts';
 
 const BlogPostPage = () => {
@@ -21,8 +22,9 @@ const BlogPostPage = () => {
   return (
     <main className="antialiased min-h-screen">
       <Navbar />
-      <article className="pt-32 pb-24 px-6">
-        <div className="max-w-2xl mx-auto">
+      <article className="pt-32 pb-24">
+        <div className="page-shell">
+          <div className="max-w-2xl">
           <button
             onClick={() => navigate('/blog')}
             className="flex items-center gap-2 text-brand-muted hover:text-brand-darkGreen transition-colors mb-12"
@@ -30,6 +32,7 @@ const BlogPostPage = () => {
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7" /></svg>
             Back to Blog
           </button>
+          <PageKicker />
           <div className="flex flex-wrap gap-2 mb-6">
             {post.tags.map(tag => (
               <span key={tag} className="px-3 py-1 bg-brand-dim text-brand-darkGreen text-xs rounded-none font-mono">{tag}</span>
@@ -58,6 +61,7 @@ const BlogPostPage = () => {
               [&_hr]:border-brand-line [&_hr]:my-10"
             dangerouslySetInnerHTML={{ __html: post.htmlContent }}
           />
+          </div>
         </div>
       </article>
       <footer className="py-12 px-6 text-center text-gray-600 text-xs border-t border-brand-line uppercase tracking-[0.2em]">

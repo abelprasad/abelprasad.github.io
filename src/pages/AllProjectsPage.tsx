@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import PageKicker from '../components/PageKicker';
 import ProjectCard from '../components/ProjectCard';
 import Contact from '../components/Contact';
 import { allProjects } from '../data/projects';
@@ -11,8 +12,8 @@ const AllProjectsPage = () => {
   return (
     <main className="antialiased min-h-screen">
       <Navbar />
-      <section className="pt-32 pb-16 px-6">
-        <div className="max-w-7xl mx-auto">
+      <section className="pt-32 pb-16">
+        <div className="page-shell">
           <button
             onClick={() => navigate('/')}
             className="flex items-center gap-2 text-brand-muted hover:text-brand-darkGreen transition-colors mb-12"
@@ -22,7 +23,7 @@ const AllProjectsPage = () => {
           </button>
 
           <div className="mb-16">
-            <p className="font-mono text-brand-darkGreen text-xs tracking-[0.1em] mb-5">// FULL INVENTORY</p>
+            <PageKicker />
           <h1 className="text-5xl md:text-6xl font-bold mb-6 tracking-tight">All Projects</h1>
             <p className="text-brand-muted text-lg">Every system below was designed, built, and deployed — no localhost-only demos.</p>
           </div>
